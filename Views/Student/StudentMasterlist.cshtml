@@ -1,0 +1,80 @@
+﻿@model IEnumerable<student_reg_netcore_mvc.Models.Student>
+@{
+    ViewData["Title"] = "Student Masterlist";
+}
+<div id="gridContainer"></div>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">🎓 Student Masterlist</h2>
+        <button id="addStudentBtn" class="btn btn-primary">+ Add Student</button>
+    </div>
+
+    <!-- 🧮 DevExtreme DataGrid -->
+    <div id="gridContainer"></div>
+</div>
+
+<!-- 🪟 Modal for viewing student -->
+<div class="modal fade" id="studentModal" tabindex="-1" aria-labelledby="studentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow">
+            <div class="modal-header">
+                <h5 class="modal-title fw-semibold" id="studentModalLabel">Student Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Code:</dt>
+                    <dd class="col-sm-8" id="detailCode"></dd>
+                    <dt class="col-sm-4">Name:</dt>
+                    <dd class="col-sm-8" id="detailName"></dd>
+                    <dt class="col-sm-4">Birth Date:</dt>
+                    <dd class="col-sm-8" id="detailBirth"></dd>
+                    <dt class="col-sm-4">Course:</dt>
+                    <dd class="col-sm-8" id="detailCourse"></dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(() => {
+        // Convert model data into JSON for frontend
+        // const students = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model));
+
+
+        // Initialize DevExtreme grid
+        $("#gridContainer").dxDataGrid({
+            dataSource: students,
+            keyExpr: "id",
+            showBorders: true,
+            columnAutoWidth: true,
+            searchPanel: { visible: true },
+            filterRow: { visible: true },
+            paging: { pageSize: 5 },
+            columns: [
+                { dataField: "studentCode", caption: "Student Code" },
+                { dataField: "fullName", caption: "Full Name" },
+                { dataField: "birthDate", caption: "Birth Date", dataType: "date", format: "yyyy-MM-dd" },
+                { dataField: "course", caption: "Course" },
+                {
+                    caption: "Actions",
+                    type: "buttons",
+                    buttons: [{
+                        text: "View Details",
+                        onClick: function (e) {
+                            const s = e.row.data;
+                            $("#detailCode").text(s.studentCode);
+                            $("#detailName").text(s.fullName);
+                            $("#detailBirth").text(s.birthDate);
+                            $("#detailCourse").text(s.course);
+                            new bootstrap.Modal(document.getElementById('studentModal')).show();
+                        }
+                    }]
+                }
+            ]
+        });
+    });
+</script>
+
