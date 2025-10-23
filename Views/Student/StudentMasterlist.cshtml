@@ -2,7 +2,7 @@
 @{
     ViewData["Title"] = "Student Masterlist";
 }
-<div id="gridContainer"></div>
+@* <div id="gridContainer"></div> *@
 
 <div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -38,43 +38,30 @@
     </div>
 </div>
 
-<script>
-    $(() => {
-        // Convert model data into JSON for frontend
-        // const students = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model));
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const students = [
+                { id: 1, studentCode: "STU001", fullName: "Alice Johnson", birthDate: "2003-08-10", course: "BSCS" },
+                { id: 2, studentCode: "STU002", fullName: "Bob Reyes", birthDate: "2002-06-15", course: "BSIT" },
+                { id: 3, studentCode: "STU003", fullName: "Charlie Dela Cruz", birthDate: "2001-12-22", course: "BSECE" }
+            ];
 
-
-        // Initialize DevExtreme grid
-        $("#gridContainer").dxDataGrid({
-            dataSource: students,
-            keyExpr: "id",
-            showBorders: true,
-            columnAutoWidth: true,
-            searchPanel: { visible: true },
-            filterRow: { visible: true },
-            paging: { pageSize: 5 },
-            columns: [
-                { dataField: "studentCode", caption: "Student Code" },
-                { dataField: "fullName", caption: "Full Name" },
-                { dataField: "birthDate", caption: "Birth Date", dataType: "date", format: "yyyy-MM-dd" },
-                { dataField: "course", caption: "Course" },
-                {
-                    caption: "Actions",
-                    type: "buttons",
-                    buttons: [{
-                        text: "View Details",
-                        onClick: function (e) {
-                            const s = e.row.data;
-                            $("#detailCode").text(s.studentCode);
-                            $("#detailName").text(s.fullName);
-                            $("#detailBirth").text(s.birthDate);
-                            $("#detailCourse").text(s.course);
-                            new bootstrap.Modal(document.getElementById('studentModal')).show();
-                        }
-                    }]
-                }
-            ]
+            $("#gridContainer").dxDataGrid({
+                dataSource: students,
+                keyExpr: "id",
+                showBorders: true,
+                columnAutoWidth: true,
+                searchPanel: { visible: true },
+                filterRow: { visible: false },
+                paging: { pageSize: 5 },
+                columns: [
+                    { dataField: "studentCode", caption: "Student Code" },
+                    { dataField: "fullName", caption: "Full Name" },
+                    { dataField: "birthDate", caption: "Birth Date", dataType: "date", format: "yyyy-MM-dd" },
+                    { dataField: "course", caption: "Course" }
+                ]
+            });
         });
-    });
-</script>
-
+    </script>
+}
